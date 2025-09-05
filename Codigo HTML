@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Comparativa: Windows 11 vs macOS Sonoma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .os-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .os-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .os-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .windows-card::before {
+            background: linear-gradient(90deg, #0078d4, #106ebe);
+        }
+
+        .macos-card::before {
+            background: linear-gradient(90deg, #007aff, #5856d6);
+        }
+
+        .os-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .os-logo {
+            width: 60px;
+            height: 60px;
+            margin-right: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .windows-logo {
+            background: linear-gradient(135deg, #0078d4, #106ebe);
+        }
+
+        .macos-logo {
+            background: linear-gradient(135deg, #007aff, #5856d6);
+        }
+
+        .os-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .os-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .feature-section {
+            margin-bottom: 25px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .checkmark {
+            color: #4CAF50;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .crossmark {
+            color: #f44336;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .table-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .score-bar {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .score-label {
+            width: 120px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .score-container {
+            flex: 1;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 2s ease-out;
+            position: relative;
+        }
+
+        .windows-score {
+            background: linear-gradient(90deg, #0078d4, #106ebe);
+        }
+
+        .macos-score {
+            background: linear-gradient(90deg, #007aff, #5856d6);
+        }
+
+        .score-value {
+            font-weight: bold;
+            color: #333;
+            min-width: 30px;
+        }
+
+        .conclusion {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .conclusion h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .conclusion p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-icon:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .os-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-icon" style="font-size: 3rem;">🪟</div>
+        <div class="floating-icon" style="font-size: 3rem;">🍎</div>
+        <div class="floating-icon" style="font-size: 3rem;">💻</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Windows 11 vs macOS Sonoma</h1>
+            <p>Análisis Comparativo Completo de Sistemas Operativos</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="os-card windows-card">
+                <div class="os-header">
+                    <div class="os-logo windows-logo">🪟</div>
+                    <div>
+                        <div class="os-title">Windows 11</div>
+                        <div class="os-subtitle">Microsoft Corporation</div>
+                    </div>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">🎨</div>
+                        Interfaz de Usuario
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>Centro de Actividades renovado</li>
+                        <li><span class="checkmark">✓</span>Menú Inicio centrado</li>
+                        <li><span class="checkmark">✓</span>Snap Layouts mejorados</li>
+                        <li><span class="checkmark">✓</span>Widgets personalizables</li>
+                        <li><span class="checkmark">✓</span>Diseño Fluent Design</li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">🔒</div>
+                        Seguridad
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>Windows Hello</li>
+                        <li><span class="checkmark">✓</span>Windows Defender</li>
+                        <li><span class="checkmark">✓</span>TPM 2.0 requerido</li>
+                        <li><span class="checkmark">✓</span>Secure Boot</li>
+                        <li><span class="crossmark">✗</span>Vulnerable a malware</li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">⚡</div>
+                        Rendimiento
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>DirectStorage</li>
+                        <li><span class="checkmark">✓</span>Auto HDR</li>
+                        <li><span class="checkmark">✓</span>Mejoras en gaming</li>
+                        <li><span class="crossmark">✗</span>Consumo de recursos alto</li>
+                        <li><span class="checkmark">✓</span>Optimización para SSD</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="os-card macos-card">
+                <div class="os-header">
+                    <div class="os-logo macos-logo">🍎</div>
+                    <div>
+                        <div class="os-title">macOS Sonoma</div>
+                        <div class="os-subtitle">Apple Inc.</div>
+                    </div>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">🎨</div>
+                        Interfaz de Usuario
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>Dock rediseñado</li>
+                        <li><span class="checkmark">✓</span>Control Center mejorado</li>
+                        <li><span class="checkmark">✓</span>Stage Manager</li>
+                        <li><span class="checkmark">✓</span>Widgets interactivos</li>
+                        <li><span class="checkmark">✓</span>Diseño minimalista</li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">🔒</div>
+                        Seguridad
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>Touch ID / Face ID</li>
+                        <li><span class="checkmark">✓</span>Gatekeeper</li>
+                        <li><span class="checkmark">✓</span>XProtect</li>
+                        <li><span class="checkmark">✓</span>Secure Enclave</li>
+                        <li><span class="checkmark">✓</span>Menos vulnerabilidades</li>
+                    </ul>
+                </div>
+
+                <div class="feature-section">
+                    <div class="feature-title">
+                        <div class="feature-icon">⚡</div>
+                        Rendimiento
+                    </div>
+                    <ul class="feature-list">
+                        <li><span class="checkmark">✓</span>Metal 3</li>
+                        <li><span class="checkmark">✓</span>Optimización M1/M2</li>
+                        <li><span class="checkmark">✓</span>Eficiencia energética</li>
+                        <li><span class="checkmark">✓</span>Rendimiento consistente</li>
+                        <li><span class="checkmark">✓</span>Arquitectura unificada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <h2 class="table-title">Comparación Detallada</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Windows 11</th>
+                        <th>macOS Sonoma</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Lanzamiento</strong></td>
+                        <td>Octubre 2021</td>
+                        <td>Septiembre 2023</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arquitectura</strong></td>
+                        <td>x86-64, ARM64</td>
+                        <td>ARM64 (Apple Silicon), x86-64</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Requisitos Mínimos</strong></td>
+                        <td>4GB RAM, 64GB almacenamiento</td>
+                        <td>8GB RAM, 26GB almacenamiento</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo</strong></td>
+                        <td>Licencia de pago</td>
+                        <td>Gratuito con hardware Apple</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compatibilidad Software</strong></td>
+                        <td>Amplia gama de aplicaciones</td>
+                        <td>Ecosistema Apple optimizado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gaming</strong></td>
+                        <td>Excelente soporte</td>
+                        <td>Limitado (mejorando con Game Mode)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personalización</strong></td>
+                        <td>Alta flexibilidad</td>
+                        <td>Limitada pero elegante</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actualizaciones</strong></td>
+                        <td>Frecuentes y automáticas</td>
+                        <td>Regulares y controladas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="comparison-table">
+            <h2 class="table-title">Puntuación por Categorías</h2>
+            
+            <div class="score-bar">
+                <div class="score-label">Facilidad de Uso</div>
+                <div class="score-container">
+                    <div class="score-fill windows-score" style="width: 85%;"></div>
+                </div>
+                <div class="score-value">8.5</div>
+            </div>
+            
+            <div class="score-bar">
+                <div class="score-label">Facilidad de Uso</div>
+                <div class="score-container">
+                    <div class="score-fill macos-score" style="width: 90%;"></div>
+                </div>
+                <div class="score-value">9.0</div>
+            </div>
+
+            <div class="score-bar">
+                <div class="score-label">Seguridad</div>
+                <div class="score-container">
+                    <div class="score-fill windows-score" style="width: 75%;"></div>
+                </div>
+                <div class="score-value">7.5</div>
+            </div>
+            
+            <div class="score-bar">
+                <div class="score-label">Seguridad</div>
+                <div class="score-container">
+                    <div class="score-fill macos-score" style="width: 95%;"></div>
+                </div>
+                <div class="score-value">9.5</div>
+            </div>
+
+            <div class="score-bar">
+                <div class="score-label">Rendimiento</div>
+                <div class="score-container">
+                    <div class="score-fill windows-score" style="width: 80%;"></div>
+                </div>
+                <div class="score-value">8.0</div>
+            </div>
+            
+            <div class="score-bar">
+                <div class="score-label">Rendimiento</div>
+                <div class="score-container">
+                    <div class="score-fill macos-score" style="width: 88%;"></div>
+                </div>
+                <div class="score-value">8.8</div>
+            </div>
+
+            <div class="score-bar">
+                <div class="score-label">Compatibilidad</div>
+                <div class="score-container">
+                    <div class="score-fill windows-score" style="width: 95%;"></div>
+                </div>
+                <div class="score-value">9.5</div>
+            </div>
+            
+            <div class="score-bar">
+                <div class="score-label">Compatibilidad</div>
+                <div class="score-container">
+                    <div class="score-fill macos-score" style="width: 70%;"></div>
+                </div>
+                <div class="score-value">7.0</div>
+            </div>
+
+            <div class="score-bar">
+                <div class="score-label">Diseño</div>
+                <div class="score-container">
+                    <div class="score-fill windows-score" style="width: 82%;"></div>
+                </div>
+                <div class="score-value">8.2</div>
+            </div>
+            
+            <div class="score-bar">
+                <div class="score-label">Diseño</div>
+                <div class="score-container">
+                    <div class="score-fill macos-score" style="width: 95%;"></div>
+                </div>
+                <div class="score-value">9.5</div>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <h2>Conclusión</h2>
+            <p>Ambos sistemas operativos ofrecen experiencias excepcionales, cada uno con sus fortalezas distintivas. Windows 11 destaca por su amplia compatibilidad de software y flexibilidad, mientras que macOS Sonoma sobresale en diseño, seguridad y optimización de hardware.</p>
+            
+            <p>La elección entre ambos depende principalmente de las necesidades específicas del usuario, el presupuesto disponible y el ecosistema de dispositivos que se utilice.</p>
+            
+            <div class="recommendation">
+                <strong>Recomendación:</strong> Para usuarios que priorizan la compatibilidad y gaming → Windows 11. Para usuarios que valoran el diseño, seguridad y ecosistema integrado → macOS Sonoma.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animación de las barras de puntuación
+        window.addEventListener('load', function() {
+            const scoreFills = document.querySelectorAll('.score-fill');
+            scoreFills.forEach(fill => {
+                const width = fill.style.width;
+                fill.style.width = '0%';
+                setTimeout(() => {
+                    fill.style.width = width;
+                }, 1000);
+            });
+        });
+
+        // Efecto parallax suave
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.floating-elements');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
